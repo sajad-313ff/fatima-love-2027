@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100820">
+<title>إلى فاطمة، حب العمر 💜</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at top,#542779,#170b2b 55%,#080511);
+color:white;font-family:Arial,sans-serif;text-align:center;
+min-height:100vh;overflow-x:hidden
+}
+.star{position:fixed;color:#e8caff;animation:shine 2s infinite alternate;pointer-events:none}
+@keyframes shine{to{opacity:.15;transform:scale(.5)}}
+main{padding:65px 18px;position:relative;z-index:2}
+h1{color:#edceff;text-shadow:0 0 20px #c46aff;font-size:30px;line-height:1.7}
+h2{color:#e5bdff}
+p{font-size:18px;line-height:2.1}
+button{
+background:linear-gradient(120deg,#7435a9,#bd68ed);
+color:white;border:1px solid #e3baff;
+padding:15px 28px;border-radius:30px;
+font-size:18px;margin:18px;cursor:pointer;
+box-shadow:0 0 25px #914acb
+}
+.card{
+background:#ffffff10;border:1px solid #bd8bdf66;
+border-radius:22px;padding:22px;
+max-width:600px;margin:25px auto;
+box-shadow:0 0 35px #7138a533
+}
+#gift{display:none}
+video{width:100%;border-radius:15px;background:#080511}
+.heart{font-size:42px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.love{color:#f0cfff;text-shadow:0 0 12px #b75cff}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+<div class="heart">💜</div>
+
+<h1>إلى حبيبة عمري، وأنيسة قلبي، وطفلتي فاطمة</h1>
+<p class="love">عندي إلج مفاجأة من كل كلبي...</p>
+
+<button id="open" onclick="openGift()">افتحي هديتك ✨</button>
+
+<div id="gift" class="card">
+<h1>فاطمتي ❤️</h1>
+
+<p>
+كل عام وإنتِ أجمل أقداري، وكل سنة وإنتِ النور اللي ينور أيامي.
+أتمنى تكون سنتنا الجديدة مليانة حب وفرح وتحقيق أمنيات.
+وجودج بحياتي أجمل هدية، وأتمنى أبقى سبب ابتسامتج دائماً.
+</p>
+
+<div class="heart">🌹</div>
+
+<h2>لحظتنا الخاصة 🎬</h2>
+
+<video controls playsinline preload="metadata">
+<source src="assets/fatima.mp4" type="video/mp4">
+متصفحك لا يدعم تشغيل الفيديو.
+</video>
+
+<h2 class="love">أحبج يا فاطمة 💜</h2>
+<p>من سجاد، بكل الحب.</p>
+<p>كل سنة وإنتِ حبيبتي ورفيقة دربي 🤍</p>
+</div>
+
+</main>
+
+<script>
+for(let i=0;i<100;i++){
+let s=document.createElement('span');
+s.className='star';
+s.textContent='✦';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.fontSize=(8+Math.random()*16)+'px';
+s.style.animationDelay=Math.random()*3+'s';
+document.getElementById('stars').appendChild(s);
+}
+
+function openGift(){
+document.getElementById('gift').style.display='block';
+document.getElementById('open').style.display='none';
+}
+</script>
+</body>
+</html>
