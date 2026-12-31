@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مفاجأة لفاطمة ❤️</title>
+<title>مفاجأة فاطمة ❤️</title>
 
 <style>
 *{box-sizing:border-box}
@@ -24,15 +24,15 @@ text-align:center;
 .card{
 width:100%;
 max-width:520px;
-padding:38px 24px;
-border:1px solid rgba(255,255,255,.18);
+padding:35px 20px;
+border:1px solid #ffffff30;
 border-radius:26px;
-background:rgba(255,255,255,.08);
-box-shadow:0 20px 70px rgba(0,0,0,.35);
+background:#ffffff12;
+box-shadow:0 20px 70px #0008;
 }
 
 h1{
-font-size:28px;
+font-size:27px;
 line-height:1.8;
 color:#ffd8f0;
 }
@@ -43,11 +43,15 @@ line-height:2;
 }
 
 #countdown{
-font-size:36px;
+font-size:34px;
 font-weight:bold;
 color:#ffd0f1;
 direction:ltr;
-margin-top:18px;
+margin:25px 0;
+}
+
+.note{
+font-size:16px;
 }
 </style>
 </head>
@@ -56,7 +60,9 @@ margin-top:18px;
 
 <main class="card">
 
-<h1>إلى حبيبة عمري، وأنيسة قلبي، وطفلتي فاطمة ❤️</h1>
+<h1>
+إلى حبيبة عمري، وأنيسة قلبي، وطفلتي فاطمة ❤️
+</h1>
 
 <p>عندي إلج مفاجأة من كل كلبي...</p>
 
@@ -64,21 +70,24 @@ margin-top:18px;
 
 <p>باقي على هديتج:</p>
 
-<div id="countdown">--:--:--</div>
+<div id="countdown">جاري الحساب...</div>
 
-<p>أول ما تدخل سنة 2027، تنفتح هديتج تلقائياً 🎁</p>
+<p class="note">
+أول ما تدخل سنة 2027، تنفتح هديتج تلقائياً 🎁
+</p>
 
 </main>
 
 <script>
-const openingTime = new Date('2027-01-01T00:00:00+03:00').getTime();
+const openingTime = new Date("2027-01-01T00:00:00+03:00").getTime();
 
 function updateCountdown(){
 
-const remaining = openingTime - Date.now();
+const now = Date.now();
+const remaining = openingTime - now;
 
 if(remaining <= 0){
-window.location.replace('new-year.html');
+window.location.replace("new-year.html");
 return;
 }
 
@@ -87,11 +96,11 @@ const hours = Math.floor((remaining % 86400000) / 3600000);
 const minutes = Math.floor((remaining % 3600000) / 60000);
 const seconds = Math.floor((remaining % 60000) / 1000);
 
-const pad = value => String(value).padStart(2,'0');
-
-document.getElementById('countdown').textContent =
-(days ? days + ' يوم  ' : '') +
-pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
+document.getElementById("countdown").textContent =
+days + " يوم " +
+String(hours).padStart(2,"0") + ":" +
+String(minutes).padStart(2,"0") + ":" +
+String(seconds).padStart(2,"0");
 }
 
 updateCountdown();
