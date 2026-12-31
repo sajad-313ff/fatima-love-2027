@@ -6,61 +6,55 @@
 <title>مفاجأة لفاطمة ❤️</title>
 
 <style>
-* {
-box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:linear-gradient(145deg,#120b24,#30134a,#160d2b);
+color:white;
+font-family:Tahoma,Arial,sans-serif;
+text-align:center;
 }
 
-body {
-margin: 0;
-min-height: 100vh;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 20px;
-background: linear-gradient(145deg, #120b24, #30134a, #160d2b);
-color: white;
-font-family: Tahoma, Arial, sans-serif;
-text-align: center;
+.card{
+width:100%;
+max-width:520px;
+padding:38px 24px;
+border:1px solid rgba(255,255,255,.18);
+border-radius:26px;
+background:rgba(255,255,255,.08);
+box-shadow:0 20px 70px rgba(0,0,0,.35);
 }
 
-.card {
-width: 100%;
-max-width: 520px;
-padding: 38px 24px;
-border: 1px solid rgba(255,255,255,.18);
-border-radius: 26px;
-background: rgba(255,255,255,.08);
-box-shadow: 0 20px 70px rgba(0,0,0,.35);
+h1{
+font-size:28px;
+line-height:1.8;
+color:#ffd8f0;
 }
 
-h1 {
-font-size: 28px;
-line-height: 1.8;
-color: #ffd8f0;
+p{
+font-size:20px;
+line-height:2;
 }
 
-p {
-font-size: 20px;
-line-height: 2;
-}
-
-button {
-margin-top: 24px;
-padding: 15px 32px;
-border: 0;
-border-radius: 999px;
-background: #e8a5dc;
-color: #30113e;
-font-size: 19px;
-font-weight: bold;
-cursor: pointer;
+#countdown{
+font-size:36px;
+font-weight:bold;
+color:#ffd0f1;
+direction:ltr;
+margin-top:18px;
 }
 </style>
 </head>
 
 <body>
 
-<main class="card" id="card">
+<main class="card">
 
 <h1>إلى حبيبة عمري، وأنيسة قلبي، وطفلتي فاطمة ❤️</h1>
 
@@ -68,11 +62,41 @@ cursor: pointer;
 
 <p>افتحي هديتج يروحي ✨</p>
 
-<button onclick="document.getElementById('card').style.display='none'">
-افتحي الهدية 🎁
-</button>
+<p>باقي على هديتج:</p>
+
+<div id="countdown">--:--:--</div>
+
+<p>أول ما تدخل سنة 2027، تنفتح هديتج تلقائياً 🎁</p>
 
 </main>
+
+<script>
+const openingTime = new Date('2027-01-01T00:00:00+03:00').getTime();
+
+function updateCountdown(){
+
+const remaining = openingTime - Date.now();
+
+if(remaining <= 0){
+window.location.replace('new-year.html');
+return;
+}
+
+const days = Math.floor(remaining / 86400000);
+const hours = Math.floor((remaining % 86400000) / 3600000);
+const minutes = Math.floor((remaining % 3600000) / 60000);
+const seconds = Math.floor((remaining % 60000) / 1000);
+
+const pad = value => String(value).padStart(2,'0');
+
+document.getElementById('countdown').textContent =
+(days ? days + ' يوم  ' : '') +
+pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
 
 </body>
 </html>
